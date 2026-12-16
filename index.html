@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>OmniChannel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                white: '#FFFFFF',
+                light: '#F4F4F4', 
+                secondary: '#FCFCEB',
+                bright: '#57B5AB', 
+                medium: '#717C26', 
+                dark: '#474D22',   
+                black: '#0A0A0A',
+                "card-dark": '#111111', 
+                "surface-dark": '#050505'
+              }
+            },
+            keyframes: {
+              'slide-in-right': {
+                '0%': { transform: 'translateX(20px)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              'scale-out': {
+                '0%': { transform: 'scale(1)', opacity: '1' },
+                '100%': { transform: 'scale(0.95)', opacity: '0' },
+              },
+              'menu-stagger': {
+                '0%': { transform: 'translateX(-10px)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' },
+              }
+            },
+            animation: {
+              'spin-slow': 'spin 8s linear infinite',
+              'slide-in-right': 'slide-in-right 0.4s ease-out forwards',
+              'scale-out': 'scale-out 0.3s ease-in forwards',
+              'menu-stagger': 'menu-stagger 0.3s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html, body {
+        overflow-x: hidden;
+        overflow-y: scroll;
+        width: 100%;
+        position: relative;
+        height: 100%;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #FCFCEB;
+        color: #161616;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .dark body {
+        background-color: #050505; /* Deeper black */
+        color: #EDEDED;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #C6C6C6; 
+        border-radius: 2px;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #333333;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-track {
+        background: #0A0A0A;
+      }
+      
+      /* High visibility focus for accessibility */
+      *:focus-visible {
+        outline: 2px solid #474D22;
+        outline-offset: 1px;
+      }
+      
+      .stagger-1 { animation-delay: 0.05s; }
+      .stagger-2 { animation-delay: 0.10s; }
+      .stagger-3 { animation-delay: 0.15s; }
+      .stagger-4 { animation-delay: 0.20s; }
+    </style>
+  
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

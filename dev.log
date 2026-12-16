@@ -1,0 +1,12 @@
+
+> octosuite-v4@4.0.0 dev
+> vite
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+  VITE v5.4.21  ready in 307 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://169.254.8.1:3000/
+  ➜  Network: http://169.254.9.1:3000/
+  ➜  Network: http://169.254.169.1:3000/

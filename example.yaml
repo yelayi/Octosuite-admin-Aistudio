@@ -1,0 +1,23 @@
+app:
+  name: "OctoSuite Multichannel Gateway"
+  version: "4.0.0"
+  company: "iomarket AG"
+
+channels:
+  ebill:
+    enabled: true
+    priority: 1
+  edi:
+    enabled: true
+    priority: 2
+  email:
+    enabled: true
+    priority: 3
+  print:
+    enabled: true
+    priority: 4
+
+features:
+  dark_mode: true
+  auto_refresh: true
+  analytics_logging: true
