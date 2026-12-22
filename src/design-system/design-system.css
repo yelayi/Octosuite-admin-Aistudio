@@ -1,0 +1,21 @@
+/* Keyframes used by design-system components (plain CSS, works with Tailwind v3 CDN and v4). */
+@keyframes ds-progress-indeterminate {
+  0% { left: -35%; }
+  100% { left: 100%; }
+}
+.ds-progress-indeterminate {
+  animation: ds-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes ds-menu-stagger {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ds-menu-stagger {
+  animation: ds-menu-stagger 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress-indeterminate,
+  .ds-menu-stagger { animation: none; }
+}

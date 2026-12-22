@@ -2,9 +2,12 @@ version: '3.8'
 
 services:
   octosuite-app:
-    build: 
+    build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # Where the browser loads the shared web component library from.
+        VITE_WC_LIB_URL: ${VITE_WC_LIB_URL:-http://localhost:3003/wc/remoteEntry.js}
     container_name: octosuite-v4
     ports:
       - "8080:80"

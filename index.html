@@ -10,6 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
+      // A colour from a CSS variable (with fallback) that still supports opacity modifiers like bg-brand-dark/30.
+      function themeColor(variable, fallback) {
+        return 'color-mix(in srgb, var(' + variable + ', ' + fallback + ') calc(<alpha-value> * 100%), transparent)';
+      }
       tailwind.config = {
         darkMode: 'class',
         theme: {
@@ -17,18 +21,40 @@
             fontFamily: {
               sans: ['Inter', 'sans-serif'],
             },
+            // Colour tokens of the shared web component library (Docker-wc-library src/index.css @theme).
+            // They must be known here too: this CDN build emits un-layered CSS, which beats the library's
+            // layered Tailwind v4 CSS, so without them e.g. "bg-white dark:bg-brand-hover-dark" stays white
+            // in dark mode. Theme-driven colours read the CSS variables set by the library's ThemeProvider.
             colors: {
               brand: {
                 white: '#FFFFFF',
-                light: '#F4F4F4', 
+                light: '#F4F4F4',
+                lightest: '#F5F7FA',
+                darkest: '#1F1F1F',
                 secondary: '#FCFCEB',
-                bright: '#57B5AB', 
-                medium: '#717C26', 
-                dark: '#474D22',   
+                bright: '#57B5AB',
+                medium: '#717C26',
+                dark: themeColor('--color-primary', '#474D22'),
+                'hover-green': themeColor('--color-secondary', '#FCFCEB'),
                 black: '#0A0A0A',
-                "card-dark": '#111111', 
-                "surface-dark": '#050505'
-              }
+                "card-dark": '#111111',
+                "surface-dark": '#050505',
+                'light-green': '#B5BF50',
+                text: '#161616',
+                'border-dark': '#262626',
+                'hover-dark': '#1A1A1A',
+                'border-gray': '#333333',
+                'secondary-dark': '#393939',
+                'secondary-hover-dark': '#4C4C4C',
+                'secondary-medium-dark': '#444444'
+              },
+              primary: themeColor('--color-primary', '#474D22'),
+              'primary-light': themeColor('--color-primary-light', '#717C26'),
+              secondary: themeColor('--color-secondary', '#FCFCEB'),
+              success: themeColor('--color-status-success', '#16A34A'),
+              warning: themeColor('--color-status-warning', '#D97706'),
+              danger: themeColor('--color-status-error', '#DC2626'),
+              info: themeColor('--color-status-info', '#2563EB')
             },
             keyframes: {
               'slide-in-right': {
@@ -55,6 +81,16 @@
       }
     </script>
     <style>
+      /*
+       * The admin (Tailwind v3 CDN) and the WC library (Tailwind v4) both style classes such as
+       * translate-x-5, -translate-y-1/2, rotate-180 and scale-95. v3 uses `transform`, v4 uses the
+       * separate `translate` / `rotate` / `scale` properties, so with both stylesheets loaded every
+       * such class was applied twice (knobs overshoot, centred icons sit high, rotate-180 becomes 360°).
+       * This un-layered rule beats the library's layered utilities and leaves only the v3 `transform`,
+       * which the CDN also generates for classes inside library components. Inline styles still win.
+       */
+      *, ::before, ::after { translate: none; rotate: none; scale: none; }
+
       html, body {
         overflow-x: hidden;
         overflow-y: scroll;
@@ -104,6 +140,6 @@
 </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>
